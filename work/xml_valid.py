@@ -23,6 +23,13 @@ def run(SITE_ID, APP):
     xml_folder = "{}{}-archive/".format(APP['archive_folder'], SITE_ID)
     qti_folder = "{}{}-archive/qti/".format(APP['archive_folder'], SITE_ID)
 
+    # Remove these archive files which are never used for migration
+    remove_files = [ "chat.xml" ]
+    for entry in os.scandir(xml_folder):
+        if entry.is_file() and entry.name in remove_files:
+            os.remove(entry.path)
+
+    # Validate remaining XML files
     archive_files = [entry for entry in os.scandir(xml_folder) if entry.name.endswith('.xml')]
     qti_files = [entry for entry in os.scandir(qti_folder) if entry.name.endswith('.xml')]
     xml_files = archive_files + qti_files
